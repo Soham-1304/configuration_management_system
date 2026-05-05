@@ -77,13 +77,19 @@ body {
   display: flex;
   align-items: center;
   text-decoration: none;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 36px;
+  height: 36px;
 }
 
 .navbar-name {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 800;
   color: var(--sunset-coral);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .navbar-divider {

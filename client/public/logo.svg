@@ -1,0 +1,28 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="120" y2="120">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#FF3D5A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="10" y="10" width="100" height="100" rx="24" fill="url(#grad)"/>
+
+  <!-- Sliders -->
+  <g stroke="white" stroke-width="4" stroke-linecap="round">
+    
+    <!-- Line 1 -->
+    <line x1="32" y1="42" x2="88" y2="42"/>
+    <circle cx="60" cy="42" r="5" fill="white"/>
+
+    <!-- Line 2 -->
+    <line x1="32" y1="60" x2="88" y2="60"/>
+    <circle cx="48" cy="60" r="5" fill="white"/>
+
+    <!-- Line 3 -->
+    <line x1="32" y1="78" x2="88" y2="78"/>
+    <circle cx="72" cy="78" r="5" fill="white"/>
+
+  </g>
+</svg>

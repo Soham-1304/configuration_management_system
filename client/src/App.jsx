@@ -190,6 +190,7 @@ function App() {
       {/* ── NAVBAR ───────────────────────── */}
       <nav className="navbar">
         <a className="navbar-brand" href="/">
+          <img src="/logo.svg" alt="Envio Logo" className="navbar-logo" />
           <span className="navbar-name">Envio</span>
         </a>
         <div className="navbar-divider" />
