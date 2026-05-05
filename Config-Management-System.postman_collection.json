@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Config Management System",
+    "description": "API Collection for the centralized configuration management system.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create or Update Config",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"service\": \"payment\",\n  \"env\": \"prod\",\n  \"key\": \"db_timeout\",\n  \"value\": \"60\",\n  \"updatedBy\": \"admin_user\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/config",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["config"]
+        }
+      }
+    },
+    {
+      "name": "Get Config",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/config?service=payment&env=prod",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["config"],
+          "query": [
+            {
+              "key": "service",
+              "value": "payment"
+            },
+            {
+              "key": "env",
+              "value": "prod"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Config Versions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/config/versions?service=payment&env=prod&key=db_timeout",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["config", "versions"],
+          "query": [
+            {
+              "key": "service",
+              "value": "payment"
+            },
+            {
+              "key": "env",
+              "value": "prod"
+            },
+            {
+              "key": "key",
+              "value": "db_timeout"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Version Diff",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/config/diff?service=payment&env=prod&key=db_timeout&v1=1&v2=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["config", "diff"],
+          "query": [
+            {
+              "key": "service",
+              "value": "payment"
+            },
+            {
+              "key": "env",
+              "value": "prod"
+            },
+            {
+              "key": "key",
+              "value": "db_timeout"
+            },
+            {
+              "key": "v1",
+              "value": "1"
+            },
+            {
+              "key": "v2",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rollback Config",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"service\": \"payment\",\n  \"env\": \"prod\",\n  \"key\": \"db_timeout\",\n  \"version\": 1,\n  \"updatedBy\": \"admin_user\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/config/rollback",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["config", "rollback"]
+        }
+      }
+    }
+  ]
+}
